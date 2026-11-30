@@ -1,6 +1,6 @@
-package com.ritesh.mixin;
+package thatzritesh.mixin;
 
-import com.ritesh.feature.Coordinator;
+import thatzritesh.feature.Coordinator;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -15,9 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Environment(EnvType.CLIENT)
 @Mixin(ClientPlayerInteractionManager.class)
 public class AttackMixin {
-    @Inject(method = "attackEntity", at = @At("HEAD"))
+    @Inject(method = "attackEntity", at = @At("HEAD"), cancellable = true)
     private void onAttack(PlayerEntity player, Entity target, CallbackInfo ci) {
         if (player instanceof ClientPlayerEntity clientPlayer) {
+            // Spear Reach Swap (when ON) routes every hit through spear -> mace, so cancel the original
+            if (Coordinator.interceptHit(clientPlayer, target)) {
+                ci.cancel();
+                return;
+            }
             Coordinator.onHit(clientPlayer, target);
         }
     }

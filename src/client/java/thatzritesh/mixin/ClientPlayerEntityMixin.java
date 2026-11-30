@@ -1,4 +1,4 @@
-package com.ritesh.mixin;
+package thatzritesh.mixin;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

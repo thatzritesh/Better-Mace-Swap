@@ -1,7 +1,7 @@
-package com.ritesh.feature;
+package thatzritesh.feature;
 
-import com.ritesh.config.ModConfig;
-import com.ritesh.mixin.InventoryAccessor;
+import thatzritesh.config.ModConfig;
+import thatzritesh.mixin.InventoryAccessor;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.MinecraftClient;

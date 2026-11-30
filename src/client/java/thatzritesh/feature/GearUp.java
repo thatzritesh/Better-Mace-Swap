@@ -1,6 +1,6 @@
-package com.ritesh.feature;
+package thatzritesh.feature;
 
-import com.ritesh.config.ModConfig;
+import thatzritesh.config.ModConfig;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.loader.api.FabricLoader;
@@ -76,7 +76,7 @@ public class GearUp {
         if (p == null) return;
 
         List<String> lines = new ArrayList<>();
-        lines.add("# BetterMaceSwap inventory record v1");
+        lines.add("# Better Mace Swap inventory record v1");
         lines.add("# slot|item|enchants  (0-8 hotbar, 9-35 inventory, 36 boots, 37 leggings, 38 chestplate, 39 helmet, 40 offhand)");
         int count = 0;
         for (int i = 0; i < SLOTS; i++) {

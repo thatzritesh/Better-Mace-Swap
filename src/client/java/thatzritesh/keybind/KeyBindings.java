@@ -1,4 +1,4 @@
-package com.ritesh.keybind;
+package thatzritesh.keybind;
 
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
@@ -20,6 +20,8 @@ public class KeyBindings {
     public static KeyBinding GEAR_UP;
     public static KeyBinding GEAR_UP_2;
     public static KeyBinding GEAR_UP_3;
+    public static KeyBinding SPEAR_REACH_SWAP_TOGGLE;
+    public static KeyBinding DOUBLE_POP_TOGGLE;
 
     private static final KeyBinding.Category CATEGORY = KeyBinding.Category
             .create(Identifier.of("bettermaceswap", "general"));
@@ -71,6 +73,14 @@ public class KeyBindings {
 
         GEAR_UP_3 = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.bettermaceswap.gear_up_3",
+                InputUtil.Type.KEYSYM, InputUtil.UNKNOWN_KEY.getCode(), CATEGORY));
+
+        SPEAR_REACH_SWAP_TOGGLE = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.bettermaceswap.spear_reach_swap_toggle",
+                InputUtil.Type.KEYSYM, InputUtil.UNKNOWN_KEY.getCode(), CATEGORY));
+
+        DOUBLE_POP_TOGGLE = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.bettermaceswap.double_pop_toggle",
                 InputUtil.Type.KEYSYM, InputUtil.UNKNOWN_KEY.getCode(), CATEGORY));
 
     }

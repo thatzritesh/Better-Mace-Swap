@@ -1,4 +1,4 @@
-package com.ritesh.mixin;
+package thatzritesh.mixin;
 
 import net.minecraft.entity.player.PlayerInventory;
 import org.spongepowered.asm.mixin.Mixin;

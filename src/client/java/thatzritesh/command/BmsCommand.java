@@ -1,8 +1,9 @@
-package com.ritesh.command;
+package thatzritesh.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.ritesh.config.ModConfig;
-import com.ritesh.feature.GearUp;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import thatzritesh.config.ModConfig;
+import thatzritesh.feature.GearUp;
 import me.shedaniel.autoconfig.AutoConfig;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -195,26 +196,6 @@ public class BmsCommand {
                                     ModConfig.get().stunSlamReturnSlot = false;
                                     ModConfig.save();
                                     send(ctx.getSource(), "Stun Return Slot", false, "/bms stunslam return_slot");
-                                    return 1;
-                                })))
-                        .then(ClientCommandManager.literal("mode")
-                                .then(ClientCommandManager.literal("next").executes(ctx -> cycle(ctx.getSource(), "Stun Slam Mode", ModConfig.get().stunSlamMode, v -> ModConfig.get().stunSlamMode = v, "/bms stunslam mode")))
-                                .then(ClientCommandManager.literal("normal").executes(ctx -> {
-                                    ModConfig.get().stunSlamMode = ModConfig.StunSlamMode.NORMAL;
-                                    ModConfig.save();
-                                    sendEnum(ctx.getSource(), "Stun Slam Mode", "Normal", "/bms stunslam mode safe");
-                                    return 1;
-                                }))
-                                .then(ClientCommandManager.literal("safe").executes(ctx -> {
-                                    ModConfig.get().stunSlamMode = ModConfig.StunSlamMode.SAFE;
-                                    ModConfig.save();
-                                    sendEnum(ctx.getSource(), "Stun Slam Mode", "Safe", "/bms stunslam mode unsafe");
-                                    return 1;
-                                }))
-                                .then(ClientCommandManager.literal("unsafe").executes(ctx -> {
-                                    ModConfig.get().stunSlamMode = ModConfig.StunSlamMode.UNSAFE;
-                                    ModConfig.save();
-                                    sendEnum(ctx.getSource(), "Stun Slam Mode", "Unsafe", "/bms stunslam mode normal");
                                     return 1;
                                 }))))
 
@@ -569,6 +550,44 @@ public class BmsCommand {
                                     send(ctx.getSource(), "Air Pots", false, "/bms misc airpots");
                                     return 1;
                                 })))
+                        .then(ClientCommandManager.literal("highlight_pearl")
+                                .then(ClientCommandManager.literal("toggle").executes(ctx -> {
+                                    ModConfig.get().highlightPearlEnabled = !ModConfig.get().highlightPearlEnabled;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Highlight Pearl", ModConfig.get().highlightPearlEnabled, "/bms misc highlight_pearl");
+                                    return 1;
+                                }))
+                                .then(ClientCommandManager.literal("on").executes(ctx -> {
+                                    ModConfig.get().highlightPearlEnabled = true;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Highlight Pearl", true, "/bms misc highlight_pearl");
+                                    return 1;
+                                }))
+                                .then(ClientCommandManager.literal("off").executes(ctx -> {
+                                    ModConfig.get().highlightPearlEnabled = false;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Highlight Pearl", false, "/bms misc highlight_pearl");
+                                    return 1;
+                                })))
+                        .then(ClientCommandManager.literal("highlight_landing")
+                                .then(ClientCommandManager.literal("toggle").executes(ctx -> {
+                                    ModConfig.get().highlightLandingEnabled = !ModConfig.get().highlightLandingEnabled;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Highlight Landing", ModConfig.get().highlightLandingEnabled, "/bms misc highlight_landing");
+                                    return 1;
+                                }))
+                                .then(ClientCommandManager.literal("on").executes(ctx -> {
+                                    ModConfig.get().highlightLandingEnabled = true;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Highlight Landing", true, "/bms misc highlight_landing");
+                                    return 1;
+                                }))
+                                .then(ClientCommandManager.literal("off").executes(ctx -> {
+                                    ModConfig.get().highlightLandingEnabled = false;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Highlight Landing", false, "/bms misc highlight_landing");
+                                    return 1;
+                                })))
                         .then(ClientCommandManager.literal("action_bar")
                                 .then(ClientCommandManager.literal("toggle").executes(ctx -> {
                                     ModConfig.get().showActionBarMessages = !ModConfig.get().showActionBarMessages;
@@ -605,6 +624,80 @@ public class BmsCommand {
                                     ModConfig.get().experimentalPearlCatch = false;
                                     ModConfig.save();
                                     send(ctx.getSource(), "Experimental Pearl Catch", false, "/bms misc experimental_pearl");
+                                    return 1;
+                                }))))
+
+                // ═══════════════════════════════════════════════
+                // SPEAR COMBO
+                // ═══════════════════════════════════════════════
+                .then(ClientCommandManager.literal("spear")
+                        .then(ClientCommandManager.literal("reach_swap")
+                                .then(ClientCommandManager.literal("toggle").executes(ctx -> {
+                                    ModConfig.get().spearReachSwapEnabled = !ModConfig.get().spearReachSwapEnabled;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Spear Reach Swap", ModConfig.get().spearReachSwapEnabled, "/bms spear reach_swap");
+                                    return 1;
+                                }))
+                                .then(ClientCommandManager.literal("on").executes(ctx -> {
+                                    ModConfig.get().spearReachSwapEnabled = true;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Spear Reach Swap", true, "/bms spear reach_swap");
+                                    return 1;
+                                }))
+                                .then(ClientCommandManager.literal("off").executes(ctx -> {
+                                    ModConfig.get().spearReachSwapEnabled = false;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Spear Reach Swap", false, "/bms spear reach_swap");
+                                    return 1;
+                                })))
+                        .then(ClientCommandManager.literal("reach_delay")
+                                .executes(ctx -> {
+                                    ctx.getSource().sendFeedback(Text.literal("[BMS] Spear to Mace Delay (ticks): " + ModConfig.get().spearReachSwapDelay));
+                                    return 1;
+                                })
+                                .then(ClientCommandManager.argument("ticks", IntegerArgumentType.integer(0, 2)).executes(ctx -> {
+                                    int ticks = IntegerArgumentType.getInteger(ctx, "ticks");
+                                    ModConfig.get().spearReachSwapDelay = ticks;
+                                    ModConfig.save();
+                                    ctx.getSource().sendFeedback(Text.literal("[BMS] Spear to Mace Delay (ticks): " + ticks));
+                                    return 1;
+                                })))
+                        .then(ClientCommandManager.literal("double_pop")
+                                .then(ClientCommandManager.literal("toggle").executes(ctx -> {
+                                    ModConfig.get().doublePopEnabled = !ModConfig.get().doublePopEnabled;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Double Pop", ModConfig.get().doublePopEnabled, "/bms spear double_pop");
+                                    return 1;
+                                }))
+                                .then(ClientCommandManager.literal("on").executes(ctx -> {
+                                    ModConfig.get().doublePopEnabled = true;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Double Pop", true, "/bms spear double_pop");
+                                    return 1;
+                                }))
+                                .then(ClientCommandManager.literal("off").executes(ctx -> {
+                                    ModConfig.get().doublePopEnabled = false;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Double Pop", false, "/bms spear double_pop");
+                                    return 1;
+                                })))
+                        .then(ClientCommandManager.literal("auto_engage")
+                                .then(ClientCommandManager.literal("toggle").executes(ctx -> {
+                                    ModConfig.get().spearAutoEngage = !ModConfig.get().spearAutoEngage;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Double Pop Auto Engage", ModConfig.get().spearAutoEngage, "/bms spear auto_engage");
+                                    return 1;
+                                }))
+                                .then(ClientCommandManager.literal("on").executes(ctx -> {
+                                    ModConfig.get().spearAutoEngage = true;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Double Pop Auto Engage", true, "/bms spear auto_engage");
+                                    return 1;
+                                }))
+                                .then(ClientCommandManager.literal("off").executes(ctx -> {
+                                    ModConfig.get().spearAutoEngage = false;
+                                    ModConfig.save();
+                                    send(ctx.getSource(), "Double Pop Auto Engage", false, "/bms spear auto_engage");
                                     return 1;
                                 }))))
 
@@ -654,6 +747,10 @@ public class BmsCommand {
                             statusOne(ctx.getSource(), "windcharge");
                             return 1;
                         }))
+                        .then(ClientCommandManager.literal("spear").executes(ctx -> {
+                            statusOne(ctx.getSource(), "spear");
+                            return 1;
+                        }))
                         .then(ClientCommandManager.literal("misc").executes(ctx -> {
                             statusOne(ctx.getSource(), "misc");
                             return 1;
@@ -668,12 +765,12 @@ public class BmsCommand {
     // ── /bms status ──
     private static final String[][] STATUS_CATS = {
             {"combat", "Combat"}, {"targets", "Targets"}, {"stunslam", "Stun Slam"}, {"pearl", "Pearl"},
-            {"aim", "Aim Assist"}, {"windcharge", "Wind Charge"}, {"misc", "Misc"}
+            {"aim", "Aim Assist"}, {"windcharge", "Wind Charge"}, {"misc", "Misc"}, {"spear", "Spear"}
     };
 
     /** /bms status : a clickable list of categories. */
     private static void statusMenu(FabricClientCommandSource src) {
-        src.sendFeedback(Text.literal("§6§l━━━ BetterMaceSwap Status ━━━"));
+        src.sendFeedback(Text.literal("§6§l━━━ Better Mace Swap Status ━━━"));
         for (String[] cat : STATUS_CATS) {
             src.sendFeedback(clickable("§e  " + cat[1], "/bms status " + cat[0], "Show " + cat[1] + " settings"));
         }
@@ -683,7 +780,7 @@ public class BmsCommand {
     }
 
     private static void statusAll(FabricClientCommandSource src) {
-        src.sendFeedback(Text.literal("§6§l━━━ BetterMaceSwap Status ━━━"));
+        src.sendFeedback(Text.literal("§6§l━━━ Better Mace Swap Status ━━━"));
         src.sendFeedback(Text.literal("§7Click any toggle to flip it  •  ")
                 .append(clickable("§e[Open Menu]", "/bms menu", "Open mod config screen")));
         for (String[] cat : STATUS_CATS) statusLines(src, cat[0]);
@@ -708,7 +805,7 @@ public class BmsCommand {
                 header(src, "Combat");
                     src.sendFeedback(toggleLine("  Auto Attribute Swap", c.autoBreachSwapEnabled, "/bms combat attributeswap"));
                     src.sendFeedback(toggleLine("  Smart Switch", c.smartSwitchEnabled, "/bms combat smartswitch"));
-                    src.sendFeedback(valueLine("  Swap Delay (Ticks)", c.breachSwapBackTicks));
+                    src.sendFeedback(valueLine("  Mace Hold Time (ticks)", c.breachSwapBackTicks));
                     src.sendFeedback(enumLine("  Attribute Swap Trigger", c.breachSwapTriggerMode.toString(),
                             c.breachSwapTriggerMode == ModConfig.BreachSwapTriggerMode.WEAPONS
                                     ? "/bms combat attribute_trigger_mode all"
@@ -724,8 +821,6 @@ public class BmsCommand {
                                     ? "/bms combat attribute_swap_mode weapons_only"
                                     : "/bms combat attribute_swap_mode all",
                             "Click to switch"));
-                    src.sendFeedback(toggleLine("  Lunge Swap", c.lungeSwapEnabled, "/bms misc lungeswap"));
-                    src.sendFeedback(valueLine("  Lunge Swap Delay", c.lungeSwapDelay));
             }
             case "targets" -> {
                 header(src, "Targets");
@@ -743,14 +838,14 @@ public class BmsCommand {
                                     : "/bms stunslam trigger_mode weapons",
                             "Click to switch"));
                     src.sendFeedback(toggleLine("  Return Slot", c.stunSlamReturnSlot, "/bms stunslam return_slot"));
-                    src.sendFeedback(enumLine("  Stun Slam Mode", c.stunSlamMode.toString(),
-                            "/bms stunslam mode " + nextSlamMode(c.stunSlamMode), "Click to cycle"));
-                    src.sendFeedback(valueLine("  No-Mace Axe Hit Delay", c.noMaceAxeHitDelay));
+                    src.sendFeedback(valueLine("  Axe to Mace Delay (ticks)", c.stunSlamSpeed));
+                    src.sendFeedback(valueLine("  No Mace: Wait After Axe (ticks)", c.noMaceAxeHitDelay));
+                    src.sendFeedback(valueLine("  No Mace: Swap Back Delay (ticks)", c.noMaceReturnDelay));
             }
             case "pearl" -> {
                 header(src, "Pearl");
                     src.sendFeedback(toggleLine("  Pearl Catch", c.pearlCatchEnabled, "/bms pearl pearl_catch"));
-                    src.sendFeedback(valueLine("  Catch Delay (Ticks)", c.pearlCatchDelayTicks));
+                    src.sendFeedback(valueLine("  Pearl to Wind Delay (ticks)", c.pearlCatchDelayTicks));
                     src.sendFeedback(valueLine("  Catch Angle", c.pearlCatchAngle));
                     src.sendFeedback(toggleLine("  Return Angle", c.pearlCatchReturnAngle, "/bms pearl return_angle"));
                     src.sendFeedback(valueLine("  Return Angle Value", c.pearlReturnAngle));
@@ -780,14 +875,27 @@ public class BmsCommand {
                     src.sendFeedback(toggleLine("  Auto Jump Wind Charge", c.autoJumpWindCharge, "/bms misc autojump_wind"));
                     src.sendFeedback(toggleLine("  Elytra Boost", c.elytraBoostEnabled, "/bms misc elytra_boost"));
                     src.sendFeedback(valueLine("  Boost Redirect Angle", c.elytraBoostRedirectAngle));
-                    src.sendFeedback(valueLine("  Boost Redirect Delay (Ticks)", c.elytraBoostRedirectTicks));
+                    src.sendFeedback(valueLine("  Boost Turn Delay (ticks)", c.elytraBoostRedirectTicks));
             }
             case "misc" -> {
                 header(src, "Misc");
                     src.sendFeedback(toggleLine("  Show Action Bar Messages", c.showActionBarMessages, "/bms misc action_bar"));
-                    src.sendFeedback(valueLine("  Gear Up Clicks Per Tick", c.gearUpClicksPerTick));
-                    src.sendFeedback(valueLine("  Gear Up Delay Between Clicks (ticks)", c.gearUpDelayTicks));
+                    src.sendFeedback(valueLine("  Gear Up Clicks per Tick", c.gearUpClicksPerTick));
+                    src.sendFeedback(valueLine("  Gear Up Pause (ticks)", c.gearUpDelayTicks));
                     src.sendFeedback(toggleLine("  Auto Air Pots", c.airPotsEnabled, "/bms misc airpots"));
+                    src.sendFeedback(toggleLine("  Highlight Pearl", c.highlightPearlEnabled, "/bms misc highlight_pearl"));
+                    src.sendFeedback(toggleLine("  Highlight Landing Position", c.highlightLandingEnabled, "/bms misc highlight_landing"));
+                    src.sendFeedback(hexLine("  Pearl Highlight Color", c.highlightPearlColor));
+                    src.sendFeedback(hexLine("  Landing Highlight Color", c.highlightLandingColor));
+            }
+            case "spear" -> {
+                header(src, "Spear");
+                    src.sendFeedback(toggleLine("  Lunge Swap", c.lungeSwapEnabled, "/bms misc lungeswap"));
+                    src.sendFeedback(valueLine("  Lunge Spear Hold (ticks)", c.lungeSwapDelay));
+                    src.sendFeedback(toggleLine("  Spear Reach", c.spearReachSwapEnabled, "/bms spear reach_swap"));
+                    src.sendFeedback(valueLine("  Spear to Mace Delay (ticks)", c.spearReachSwapDelay));
+                    src.sendFeedback(toggleLine("  Double Pop", c.doublePopEnabled, "/bms spear double_pop"));
+                    src.sendFeedback(toggleLine("  Double Pop Auto Engage", c.spearAutoEngage, "/bms spear auto_engage"));
             }
             default -> { }
         }
@@ -827,6 +935,13 @@ public class BmsCommand {
                 .append(Text.literal(String.valueOf(value)).formatted(Formatting.AQUA));
     }
 
+    // ── colour line (colours are picked in the config screen) ──
+    private static MutableText hexLine(String label, int rgb) {
+        int c = rgb & 0xFFFFFF;
+        return Text.literal(label + ": ").formatted(Formatting.WHITE)
+                .append(Text.literal(String.format("#%06X", c)).styled(st -> st.withColor(c)));
+    }
+
     private static String enumName(Enum<?> e) {
         String n = e.name().toLowerCase().replace('_', ' ');
         return Character.toUpperCase(n.charAt(0)) + n.substring(1);
@@ -847,14 +962,6 @@ public class BmsCommand {
             case SWORD -> "axe";
             case AXE -> "elytra";
             case ELYTRA -> "previous";
-        };
-    }
-
-    private static String nextSlamMode(ModConfig.StunSlamMode mode) {
-        return switch (mode) {
-            case NORMAL -> "safe";
-            case SAFE -> "unsafe";
-            case UNSAFE -> "normal";
         };
     }
 

@@ -1,11 +1,12 @@
-package com.ritesh;
+package thatzritesh;
 
-import com.ritesh.config.ModConfig;
-import com.ritesh.feature.Coordinator;
-import com.ritesh.feature.GearUp;
-import com.ritesh.command.BmsCommand;
+import thatzritesh.config.ModConfig;
+import thatzritesh.feature.Coordinator;
+import thatzritesh.feature.GearUp;
+import thatzritesh.feature.LandingPreview;
+import thatzritesh.command.BmsCommand;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import com.ritesh.keybind.KeyBindings;
+import thatzritesh.keybind.KeyBindings;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
 import net.fabricmc.api.ClientModInitializer;
@@ -13,6 +14,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -35,6 +37,8 @@ public class BettermaceswapClient implements ClientModInitializer {
     private boolean wasGearUpPressed = false;
     private boolean wasGearUp2Pressed = false;
     private boolean wasGearUp3Pressed = false;
+    private boolean wasSpearReachSwapPressed = false;
+    private boolean wasDoublePopPressed = false;
 
     public void onInitializeClient() {
 
@@ -46,6 +50,8 @@ public class BettermaceswapClient implements ClientModInitializer {
 
         HudRenderCallback.EVENT
                 .register((drawContext, renderTickCounter) -> Coordinator.onRender(MinecraftClient.getInstance()));
+
+        WorldRenderEvents.BEFORE_TRANSLUCENT.register(LandingPreview::render);
 
         UseItemCallback.EVENT.register((player, world, hand) -> {
             MinecraftClient client = MinecraftClient.getInstance();
@@ -190,6 +196,30 @@ public class BettermaceswapClient implements ClientModInitializer {
                     GearUp.start(client, 3);
                 }
                 wasGearUp3Pressed = gearUp3Pressed;
+
+                boolean reachSwapPressed = KeyBindings.SPEAR_REACH_SWAP_TOGGLE.isPressed();
+                if (!reachSwapPressed && wasSpearReachSwapPressed) {
+                    cfg.spearReachSwapEnabled = !cfg.spearReachSwapEnabled;
+                    ModConfig.save();
+                    if (cfg.showActionBarMessages)
+                        client.player.sendMessage(Text.literal("Spear Reach Swap: ").append(
+                                Text.literal(cfg.spearReachSwapEnabled ? "ON" : "OFF")
+                                        .formatted(cfg.spearReachSwapEnabled ? Formatting.GREEN : Formatting.RED)),
+                                true);
+                }
+                wasSpearReachSwapPressed = reachSwapPressed;
+
+                boolean doublePopPressed = KeyBindings.DOUBLE_POP_TOGGLE.isPressed();
+                if (!doublePopPressed && wasDoublePopPressed) {
+                    cfg.doublePopEnabled = !cfg.doublePopEnabled;
+                    ModConfig.save();
+                    if (cfg.showActionBarMessages)
+                        client.player.sendMessage(Text.literal("Double Pop: ").append(
+                                Text.literal(cfg.doublePopEnabled ? "ON" : "OFF")
+                                        .formatted(cfg.doublePopEnabled ? Formatting.GREEN : Formatting.RED)),
+                                true);
+                }
+                wasDoublePopPressed = doublePopPressed;
 
                 Coordinator.tick(client);
             }

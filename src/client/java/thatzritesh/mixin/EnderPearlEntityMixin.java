@@ -1,6 +1,6 @@
-package com.ritesh.mixin;
+package thatzritesh.mixin;
 
-import com.ritesh.feature.Coordinator;
+import thatzritesh.feature.Coordinator;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.MinecraftClient;
