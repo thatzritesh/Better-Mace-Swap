@@ -1,0 +1,16 @@
+{
+    "required": true,
+    "package": "thatzritesh.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "client": [
+        "ClientPlayerEntityMixin",
+        "LivingEntityAccessor",
+        "AttackMixin",
+        "InventoryAccessor",
+        "KeyBindingAccessor",
+        "LungeAttackMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
