@@ -4,7 +4,7 @@
 
 A client-side Fabric mod that automates mace PvP combat sequences — no manual hotkey juggling required. Focus on the fight, not the inventory.
 
-> **90,000+ downloads on CurseForge** · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/better-mace-swap) · [Discord](https://discord.gg/4C6rwxVTyq)
+> **97,000+ downloads on CurseForge** · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/better-mace-swap) · [Discord](https://discord.gg/4C6rwxVTyq)
 
 **Minecraft 26.4** · Fabric · Client-side
 
@@ -94,27 +94,6 @@ A client-side Fabric mod that automates mace PvP combat sequences — no manual 
 **Heads up**
 - The stun slam delay settings were reorganised, so Stun Slam Speed, Swap Back Delay and the No-Mace delays go back to their defaults once after updating. Everything else carries over
 
-### 6.0.0
-
-**Renamed:** BetterMaceSwap is now **Better Mace Swap**. The mod ID is unchanged, so your settings, keybinds and Gear Up kits carry over.
-
-**Added**
-- Spear Reach Swap and Double Pop (with Double Pop Auto Engage)
-- Spear tab in Mod Menu, `/bms spear` commands and two spear toggle keybinds (unbound by default)
-- Pearl highlight and landing highlight, with colour pickers
-- Axe to Mace Delay and Without Mace: Swap Back Delay sliders
-
-**Changed**
-- Clearer names and tooltips for every delay slider
-- Lunge Swap settings moved to the Spear tab
-- Spear to Mace Delay is now 0-2 ticks (default 0)
-- The Normal / Safe / Unsafe stun slam modes are replaced by the Axe to Mace Delay slider
-- New defaults: Lunge Spear Hold 1, Without Mace: Wait After Axe 1, Return Slot off, Return Angle off, Elytra Boost on (saved settings are not overwritten)
-
-**Fixed**
-- Stun slam without a mace now swaps back correctly, even after a second click
-- Lunge Swap no longer takes a click meant for a nearby target
-
 ## Installation
 
 1. Install [Fabric Loader 0.20.1+](https://fabricmc.net/use/installer/)
@@ -175,7 +154,3 @@ Questions, bugs or suggestions? Join the [Discord](https://discord.gg/4C6rwxVTyq
 ## License
 
 MIT — *Also check out [BetterPvPSprint](https://www.curseforge.com/minecraft/mc-mods/betterpvpsprint) — full sprint control for PvP.*
-
-
-## Credits
-The normal stun slam sequence (axe hit in the click, mace at the start of a tick, swing reset, slot sync) follows Mace Stun Slam 1.6.4 by Hamza Champion Gaming YT (MIT).
